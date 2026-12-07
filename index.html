@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassine Bensaad</title>
+<meta name="claude:search" content="A personal academic website for a doctoral researcher in linguistics and teacher of English. Visitors read research summaries, a filterable list of publications with abstracts, a teaching section and a short curriculum vitae. It looks like a printed scholarly plate, with an interlinear glossed example in three languages as its picture, beside a portrait photograph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal and quiet: a scholar's page, few hues, fine rules, air
+   IDEA a printed linguistics plate: numbered examples with interlinear glosses
+   PICTURE "Close the door." set as a glossed example in English, Moroccan Arabic and Tashlhiyt
+   COLOUR white paper, ink #10131a, prussian #0b4f8a leads, carmine #c1121f marks the grounding element
+   TYPE Literata display + Literata text
+   LAYOUT name across the top, plate full width beneath in three columns; stacks to one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#4a5160,#a6adbb);--rule:light-dark(#d9dce3,#2a303b);--pr:light-dark(#0b4f8a,#7fb3e6);--ca:light-dark(#c1121f,#ff6b74);--band:light-dark(#0b4f8a,#0c2440);--bandink:#ffffff;--soft:light-dark(#f3f6fa,#151a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--pr);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ca);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+nav .me{font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;padding:6px 0}
+nav .links a:hover{color:var(--pr)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:18px}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--mut);max-width:60ch;margin-top:18px}
+.hero{padding-bottom:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:15px}
+.hero .meta a{text-decoration:none;border-bottom:1px solid currentColor}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center}
+.portrait{margin:0;width:clamp(150px,18vw,220px)}
+.portrait{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--pr) 22%,var(--bg)) 0,color-mix(in srgb,var(--pr) 10%,var(--bg)) 45%,var(--bg) 72%)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:600px){.intro{gap:14px;align-items:start}.portrait{width:clamp(96px,28vw,130px)}}
+/* the plate */
+.plate{margin-top:clamp(28px,4vw,48px);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 26px}
+.plate .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:15px;color:var(--mut);margin-bottom:18px}
+.plate .cap b{color:var(--ink);font-weight:600}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.ex>div{padding:4px clamp(14px,2.4vw,32px) 8px;border-left:1px solid var(--rule)}
+.ex>div:first-child{border-left:0;padding-left:0}
+.ex .lg{font-size:14px;color:var(--mut);margin-bottom:14px}
+.ex .num{color:var(--mut);margin-right:10px}
+.gl{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:flex-start}
+.gl span{display:inline-flex;flex-direction:column}
+.gl i{font-size:clamp(24px,2.6vw,32px);font-style:italic;font-weight:500;line-height:1.15}
+.gl small{font-size:14px;letter-spacing:.02em;color:var(--mut);margin-top:4px;font-variant:small-caps}
+.gl .g i{color:var(--ca)}
+.gl .z i{color:var(--ca);font-style:normal}
+.tr{margin-top:14px;font-size:16px}
+.ex .note{font-size:14px;color:var(--mut);margin-top:10px;max-width:34ch}
+.plate .foot{margin-top:20px;font-size:15px;color:var(--mut);max-width:none}
+/* research */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.strand{border-top:1px solid var(--ink);padding-top:16px}
+.strand h3{margin-bottom:10px}
+.strand .q{font-style:italic;color:var(--pr);margin-bottom:12px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding:0;list-style:none}
+.keys li{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;color:var(--mut)}
+/* publications */
+.pubs{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.pub{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 22px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.pub .yr{font-size:22px;font-weight:600;color:var(--pr);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pub .st{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;margin:8px 0 6px;border:1px solid currentColor}
+.st.published{color:var(--pr)}.st.submitted{color:var(--ca)}.st.prep,.st.presented{color:var(--mut)}
+.pub .ven{color:var(--mut);font-size:15px;margin:0 0 6px}
+.pub .sum{margin:6px 0 4px}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--pr);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+details p{font-size:16px;margin-top:8px}
+.kw{font-size:14px;color:var(--mut)}
+/* teaching */
+.teach{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.tl .d{font-size:15px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl b{font-weight:600}
+.tl p{font-size:15px;margin:4px 0 0;color:var(--mut)}
+.ar{margin-top:26px;padding:20px 22px;border-left:3px solid var(--ca);background:var(--soft)}
+.ar h3{margin-bottom:8px}
+.comp{columns:2;column-gap:28px;padding-left:18px;margin:8px 0 0;font-size:16px}
+.comp li{margin-bottom:6px;break-inside:avoid}
+/* cv */
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.cv h3{border-top:1px solid var(--ink);padding-top:14px;margin-bottom:12px}
+.cv dl{margin:0}
+.cv dt{font-weight:600;font-size:16px;line-height:1.35}
+.cv dd{margin:2px 0 14px;font-size:15px;color:var(--mut)}
+/* contact */
+.contact{background:var(--band);color:var(--bandink)}
+.contact h2{color:#fff}
+.contact p{color:#dbe6f2}
+.contact a{color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.clist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.5)}
+.clist li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:16px}
+.clist span{color:#b9cde3}
+.clist a,.clist code{overflow-wrap:anywhere;font-family:inherit}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}.ex>div{border-left:0;padding:16px 0;border-top:1px solid var(--rule)}.ex>div:first-child{border-top:0;padding-top:0}.ex .note{max-width:none}.teach,.cgrid{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body{font-size:16px}.two,.cv{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr)}.pub .yr{font-size:18px}.tl li{grid-template-columns:minmax(0,1fr)}.comp{columns:1}nav .links{gap:2px 14px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="me" href="#top">Yassine Bensaad</a>
+  <div class="links"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#cv">CV</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="intro"><div>
+  <h1>Yassine Bensaad</h1>
+  <p class="lede">I am a doctoral student in Education Sciences at the Faculty of Educational Sciences, Mohammed V University in Rabat, and a teacher of English. My research addresses the grounding of nominals in Tashlhiyt and in Moroccan Arabic, and the acquisition of the English count/mass distinction and definiteness by learners whose first language is Tashlhiyt or Moroccan Arabic. I approach both questions within Cognitive Grammar.</p>
+  <div class="meta">
+    <a href="#publications">Read my publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="https://orcid.org/0009-0003-4450-0453">ORCID</a>
+    <a href="https://www.linkedin.com/in/yassine-bensaad-9a48522b5/">LinkedIn</a>
+  </div>
+  </div>
+  <figure class="portrait"><img src="data:image/webp;base64,UklGRhw5AABXRUJQVlA4WAoAAAAQAAAAHwEAZwEAQUxQSG8QAAAB/yckSPD/eGtEpO4TkASwjRNZstnF/x8MtZUAM9eI/k9AtCUFrC3hMBaqAcD0zMwWyiGNgJo8lK+r+HYCDmiqHmVCbScb2ODxkvhfcDchbGotJA+4Ry7Q7aDoYzRJmzrh40CysFcZNFAZU09MaeFHhIFfQw7NztfZM2eoGiWsVS3YO/nwAdd3WH2NwI57/FiGI7dtA0n6/7Nn106ys/eImABiEZdB8cmm8VysM/bYgqO0nhj2hpnj1+Skiye47o1/ikwRuxj483zf4BgLKcqeMETpCYbem35kkJNOOFr5Ei4G7n5wn4t64U39Yft/yO3/f9ftMbub3WyyceoGTZsqKJIqz2et58u2bdu2bdu2bT1tW3WT3Zn7H083j3nMvHQcETEBnrX9X59I27bj86fae9ij02UB3M+pj8/tXIVzXc7xOXV3Ka92h6rCoXEKCIHg8RDPZ1CBtj/ff7btnETEBPDf68oJ9L5smACUC9x2DbFp6SrgnBM407VNnpwmfkxJ0/Kuq087MOS5r3zijZ960gA3q4ucvRx3+t1YTwyPCi657G/LR/iZn3xvMG03fuYeu/es3G13LyIxzlCCuHk8HuPy7ZNTL4KWLf1gdU/73lpfm+tqSGGrD8KZyaB1f2y+jEDcvIEsHq+dmce9fmNyq2SEM1LL4JoVB7nNBoEhHjcgLlnKzUxOPyqSiUXrvaZuME5MXyQo747fWi50dNEAZRRq9+wFTCfEJQ2it7c6VefCsaO7ZFMxtZnY4Tjh7QR6vsBJ8Rc1JGUOUXj6IYuYpUZccpB79ULAOSdlCDmt+KGZZgv4Mk5ueP8jdrRxUykzmLGkGZOOVqdVeGmq119e64KcCZo6VrRdfxClBBb0auou397YWCIxjt/WuzcVDsSkp0EA9cbDX71ZIfwOWz2Md/2YGOz8fqKw2ZawwyZY3pMkkmeGGlEr5/7ztwNAQZNoHVx3GMPXFpzculFw7hgpxGDkDf3XGvIWBvUPan7tNysgKbDk5u788jTp2Jx5995zASmgRDKzezTGzH82Cb2jW79fL5ooSxhNV1crhkhFI5obcw9mNs9QCMlwnUvHIxDpaUElNz8xBAofyvO2P3Kkg5Q1CEqLDmGBI6K19901PF4ihe2Emb6pDpCkUBHR1scNAaYUGjrnpGVgBgoUOOlRwhBpbUahsmHf/nUVglQqr7pPDZNIb0HrIz/84T++crKEAkMobvrZd2ogIjj9t7d8+zgKhWGdmz9LBP2YOPVL3/3XtMMgcO0bp6KeFYChho79451fJ4oy2zzVXU4IpYlTX9hUBCTRdPL6JgNTJDD4yjJXv4B5D1rY2QDDEUvjSNH4apMozZtz97PMABGgQlz10d4vfPu3R7lJiBr0m+gqK7XvGUgIWdOcO7vKmu82dS1mKC7IW4ttnFJifArMEbRWd65wVcl6Hz1jOAJXtE9LKJVgeCOJI3hN/qVqKsnmPbTfHCHUfmsdpRE9k5UkhEDVmSiNQEYwTy1FaRTQrj6kzZRC159PEiXdZz3pa1zxjwaOEQzdpWZKG5AIswt7J0TqanJHwYoSgxtlaWPFPZsIdGnP3TrTRhNbCyhObH7rvYupIivu20xQR/33XYJSBFy1GFamcn2TVE3Mwgo0+XJP6WG1e2wksK3KjQ2UFo7lz9scWsDtv6cHtHYpuKzcK0XS0qKBKiG+OYzSQda6qRMFl1V5djMpWdi1RUZ4i3MeWkwFUdmGuQDDFBZ7ugKgp0Sotxd3fQWI5S7UrIO7Z3LqQZlgV//+GleBoVCD2uubkueUdA8dI9wH//kP6T85gLlQM7n/ncpvssrkDCHv1yaQ16A2ipO4WTv/O/WdIiJven95mVxTmn4134DByjzkNYWeKb2qE/ksNsUOuPjeBTweDfcQ/vgHq5GvZEuftdZJ8GyX7feWkr67HiUDto40mfxk7OwlScJnrcNF/CxrX5YgMmBr1VNW2CrMZYGRYeQj2dLthsiCPQuEh2XadhTLArLaRDWRj6LumGxoxfklPCwiZQWQ89OC8ciUEcZ3FJF3oLMfIxM6W3b3muFhM7JjJcLLWcLwslyG8PTxAyjPMBf/yfINHfrTNViOgVgqjDagZ0aaprJPMsqAwq0zsqJSyeq/s4Ezgeg6jTB7UwM5A5jz2Sr2EFQeFsmGjfW28HHC3FZG2NomrWtNnAHMZyIjtjR7ylTW+0kGEKtW+Uql+TaOn3H4sKeQe2TDM8/2FSTKBknir3Y3G/jbLD0abcClV+cdUt6RFRPLNcwdPfVIrgEHT51xlmsUaiLPlHVsqCbKMbBoTgl/KwtAjL8H7WwgjxUnW8oC/rZaO20sxwCuJeScZ+W8473VvKPeyDuSa6OObs0jDas80ZBHGNA7apMBlWZcGwufk85OM80OD8MH5clm4vRaWcPhc5s0bzfJgEmq1WcbiaM3GKSYk85anfCvbeHUAnY245fbI8XN7m70RNr3yn2FztRXWmlm6g/KOHJQnu/I6YW8Wyb6JuUfLYUv9YuH0et00y65hiInz2ymm+kUOjhupngrL6cZar20RugfLVik/Oyddtws5h7hdLPqrx3IUZM5b5P+a4uE3epUnHrW3vUThY39+53EaSX8GGLj6ZYEDRqH8bUwaNjAt4NN8TVtNxFI8gw8/0yxDwIKj73OHLRL3t+CyYyblU/c57/0nU9O7qzlQY6xPxkhNw79C2dJsdY98qCNXQ75o7Dn519/4YlGdeP+iMOp832xQgZySUL/vpWlmev++vH9FXypwu7JrzG0+cMH1IDn13HMXItVR7YBmCX/etECb+zZiEEG2Xlvvcee/R9voIiJec9ZhBoYJElsN76hF3lAtnAPJoY6tpnLL77kgBH0jjv3AubAzGK77H54UBZtm4YLwCL0BsRwZ3PvuRDNOqy2jiTisgbF7f26DSM+oLNMZrU5E02JZt/qOsoosvKqFjzYZmRW0dc3+6wy/3h2gSVDs07WPgjKLs7NOlCEZRg/mv9n9MhjTKOOcjkNkgxjVpZToFdydsH7pY+dVbx/LmcUJ5X7dX3coJevkl0364YHV9ZxVhm89xzywO50T84kTipLiWafk/O7myKTyqstfGgm75wri1jHN59Oicpv38HZw+Kdc+QDYPl3WzhzoNUpaeAHDW5f7+Osofqd5xDeXLNCxrTZV4fxafOvT+VMgZ1xd3wquz5BprSOvrxF8gjk/74jZwj4/XqET9W/fXsgZwar8NgyfhXlySLZUX59LvIL4q1xKyuY+rjwb366R3ZcmUS+Mb1cBWcDJ903nvEPYmaTzHiYx+FdszvVlzPCSg/5ByoPS2RDtReeTaWEuc1sYJ1sk8pmd7ovZwBYMvKSKg9LZEAnnYVnSOvZzSwARzk08JKovaeh+JmV90jvU87B4cN7Z6klOt/bV/ScVKcaSivEA4o4eJCb7cnptXo9fp7bwKRXy9xAwVP5flnphXRvWw6dqW70SXExvUjszdou6VbL9xQ6sbWfaqhxv4gjZxJSzovrhF796iDl2N1A78NQQJmTBy2cZtBcb+DLiZA250dOSHV15kpc2k79py1bFwUTJGOk/sHe5aa/8/N46H7zTUESnS5Ou+3Fy5grLoLT2lYSWBvpIljYIeVl5Zc/+pbE4Hf65CqvnDbHReLSd35+AfnO3f8hMt0MTDyxKMddLjLCOtjO88kvJkOUlO82ifD+6BO7b8E6xuYhMfC9YDH9/9wbvPDTb/mmotpfwvuylvuOcPPR2BBCVF55XEGB+gEszn3/e0JCIg2NRYsdZpKoFRGIu16KY2K2qxrrvjLxnUNJ/fJrAaUAQjMHjMYVB0m4qVj0RSsm0Gxj9V+/+dS3fOQ9fxMpaRz8+Vd/8ZkPnOO4RffoKg5K4ykM/fUXvfqbZ0+Topc+8sPfPbvOLYp9FWKadGaelgHNzCBn6SEA6TKDyzgipn/GEJO6krikaN0zERVdEUKpMFVOHBCzVYsBjnyLmBZbQRDlk6D0rzkKa0soHlZv9nmi0NjtENHzNXAIoPXwDAckt4GCIEpt4mkKW8QxUUBEuRsIBcQ6f1gMRLsZD6jmeonD8GgexWN9BRPG0jGOR+mEQEqEU718OxIBNfXJqjzCgON9QqmArK4GwvRPO3IorMFuNRCo/eCQaJYe1HEgKLdxKMzqvEUkExHNR3lGmU6a6+caZUDhQUceaSysYkaYak0fM8o0Cy935GA4EobZFaKpsUigdr6Fg1E7CwXLr3VFKM3WtBNHwWremiOcrboIoym83pSjIRGO4uQIMbq0jv+aYxAOs3CAwhsNEc5SxVAweEA4Rd+4jFyzcy45hxn/R9pyj1Ip3xB9E12mHAOr7Zsi53TTdSjPsLoaM8FhKCCg1tdIFBQJvUdQQNi1XnZtUMi6JmLCssz1KCTYVMVcUESLu+pSMIiuqQQRkqI670iDgNjYjIUFqDO5MRhkXa/2MeGcu9tWEGBrToTTqt9ai4LG7tWXwwHM327hAIjlT2pDxNOqTXYTrn5Z631XYiIqJ596YhAAdu8jIahK1rbRVcfy+4pgNUcHYF1lUvn+K0FRGXoNW+lF6/YCJrBW7r/X56qD1BIrd84VGqze6vj4zRTbyhPhwi8BpZFYKxFfgwpzBmXpI1F+sSmHB7B6xld3YukiQel+O4S5ONxXjdJEgq6dz/sHcTZKI4MoLSTo3PueMw83fGF8zBLrKl0Sp4MwOibuumOwmCQSYTZzB975HiwFZFQ333nHQDE2ISJtuvq9deQ/ov67PmSgaAbCipOhpHDuXw46z8m0ZMe+te0JgZ785K8kyGdo4slbaoqlMDNdcdnCDsxbgv6T7z5ZiEWoy+rF/fcfbcPkI0F1+0M21EyEfJzUhrbsHquB/IMWPeVHg4WEwGvMTGvBlsnBCOQVGc3rHzjZ1kfE30pqs6+8m+8L+8Oi0d0nL9E0WVFJefG11w+QPGGUNzxqtFgnSyZU7/x1v2VeEHTdeW8/08oU9lhjZeWdFg8I2kaHJlobImMAY529u/U1gWaVGa59SdmmJTKnrbE1d7rXoECzR5TnzotmGtxUmcIMX7h179QCx2wVdEwuL1vj5jJpYyZZsOve2+ZHSLOBwsBdtlcTQ9kFg1RZe+OdBh/H9sl9Q0UTmQaDk+To1v2Tc+QTScaCu23skJGJnVSPlh5sNtEJRGl0+/pKjDISSjoHb4+fcqLKivPXbl1oIEPZx8g4Sar7890OnQiiadP2xRVMRnaW0Vh160Qb6I5j7sS2eYmRvZ0s3Lyhrwy6g5pGn7y6bCKT1wv927YORKDbTeaaJ3f2JJDRDEk3d39rv4v8Qciorhle0mUgZzNhNGgfjS8W+WCbBsdG2jFEhjfIte2F9ZLfhzDXtWaiy5nI/CZxfWdmqY1uDVRHRxaXjbxQOl1Y2ufWVhaMrKqZkRta6h5Pt91SeeHw0k5nUn4AFvUHjpVB0LdyqKOQgMgVQK94xq6FRWDn3IIZiJzRoN7p4nKVHmfklVJjd3UnRrmFEbXVhDzT0K3nGmDlHXKcc0A994j/46Oee8S5RyP3qOcejdwjzj3quUecezRyj3ruEf/HRz33aOQe9dwjzj0auUece9Rzjzj3qOcejdwDAFZQOCCGKAAAkLkAnQEqIAFoAT6VQpxLJaOip6ZVK1jwEollCgapDBhHp/UtzbuPN0rLKKAgfJ9SX969ILpceMl6uH/C/cD3X+gf+uHWt/2n/mexP+xfpxeyL+3/7Y+5H/lP//mtH4pe7TqT4j/kf2//E5IsVbv//of4vkL4B3sfwW+DDuP/D9Av2w+veCj/s+pH2t9gD+X/1P0w/6fj4fhP9h7Af8u/vPqt/4n/t/z3oe/Pv9Z/8/9T8Av84/t/px+y30K/19/8pmc9nLfQ7F0IESLkQBheayq9VHqrAmycgsDt2ycCYOqHjim92ha+Ms4hYcHg7g8psM2jSNFJBy25NLudGAJ3jh5oPrODnC6T08EmhU9Y2x74OKwXap1PlnFJ8a1lrHxOeGktEsAFRCASqha0HJyZpvsYPn4mVsBlQvIoEkJLlrR5rkfjM1BEKWX2TkGHQWHPHW1p2N8V7a9ftPWtuuKnK5UrorplByeFSJIvutf9NJLTMNoK4u4jDSk7oaoA56FvAUVoZ9SQveisAYbbv90U58dFSMWYIueFQEp99Beyl06eJkbrE5SvSRQvyuKteI2fxMqoIyh/MQ0KEHrcfOQpN0kQltnzXxgSYD+Om2rA82Dmr32Ikq5wq0US1Jexo+lt6eMXVcF92hkgU12402RLBW1DiQ/CXWO3UCeT0W8ABRgllrALLJk4FgLZd9dQ/+EwZUxVKb0FcRQRxcdFRBJCBZ/FVwwUiGCQLsMl9BbjCFQkG5D1elHmEYlNOAPKorJv/jzWTVGmzn7sxwcdcLugrgUgi2RzE+8zZQlmR8SLln6zpDR9+QSfmebI4oEvsmSbV4dD2XtUjDK6BaLOTBtgYtWBFa31rJdhRRp5Dc5i1nRLcc8vtTCh/sSzJ/tO9/A2mMjDE2pj2+JnaOqvKPetlFY3bkmZRF74xT2e3wZ8ZLbwLbtpjYNr9n4mW0qRBzNx5uh2mPZRl6bC9P0XoKBbmUziE6BwT3FUKaSTV9F1rVIL3fAEuzHk5hcdQdnF2HWdVuE6H9NcQQykTgfAsz/s+tbvah/1niqffOd1k6ChmOB4I4m02FK0ZeQlmmoR8Afst50sgrlr3iGYRsCl0PBTcZWaaAG0DS6rXXq33Xdajl4IXbqH3mjk24qvS77bBVfakBUDokYxifrpmxpJSyEGsRLKQRV3cR45OQSKGDfhr+TdVjwqXzVdaJSQEfy/xqSHKKtBJ0SAm21Hfzj2MwNu1fKHYbCc+9LGqrhVrLSOrVEGMqS2buz3pYdnPKTlfBtNPIrId9xiLpc4h7hNLw7nrNIrOVqJgjg3yCKZnlMYi68ZJOnTW0uZHu82tO0uhW/7xjB9m8oeqCK1f+mOL+m7pNizTyKjfAPZsvz+/hEwFVDWgqvf97wSa7gZN4+7lDw4qde5iqUbv2yrJIIUNhT08G5DRqNjPW5YtHsFAYCI2pRrne3x7AlGx6LOz4eXbSMtRMzNoKaFFDlkO7+/dor9JCKWr0BmWpv2Qp8pV0XIUQs0BU2UV5HxDbPTg2tBiMUR05fyL+Fe3wePwtni2Zfv+jHakjjoneAHOAkvvCM5XwT4BqnFzSnEbh0GADkZm1GpcwIaj0hAkXXhY8bw0fp2GTaYphIjaQksbwpxI2z5v/U39Icb/RCRWh5yXB4qktp4OaSKrrmKOgN324nkh7HU8jpJNpcpcxIv2XznJSaA3MOLY0dvluLd/8BlJKfaeKK60GTefYR/T8UW1R3P7wjO0mD0UJLqQAfuZRINNnoIELHTn7hUrhpukLkwBRK1WqsVRNaXTI6sIVwQ6h4bpBMNCgyFxRUFAnC3/xa7TIcwkA4oElv6Fry5SLPm3PIjVeVLGwfY7vyb+HW9LWrl2F/cbMwRCFy5XqnTyY/Z54S+IgsYvJgKwGKOBzFjheerWSTDOdeJHTTwi9nA1JGk1rAapz2Ye7MH3f91KE5tFbeOVbGLt6IpxCPZbU98QFqJfTFd2hb1NAAA/v6YIBthOuzmIdWdMfCHk0qwm9uwt/tFU+UYw4LgPo9PJ5CByT2U5/je2KZntdQYE3wnD6L309yIyBDwtijiAhidI1jUVYu0Y7kucHXxg/Q4w61I+DWWPVnUEGZfgMOnpQJcl9YX85FAMnXT1Jc/tstK3xY5qytyr/rEXHCKYufIRP68HgmSIhJSG2TYYZJb2DqfCd5MuEhcweFNlx9BRRsu/c2D8kiURBMJFxY2xMeuiX+0WgpicqxG7sjgRoY+v/+AjQ8Q5pUvYuRMj24rZZT3f5TSGkm1ixauJodtx56TKJB8fUktk/jH7q+PkGrdtmZB4v2iy1JTib/AADWvoleCwVOeUPPBCTKmt7WK/bCQQjG7/7HqovKYPVcA6pOhD82dTq1g0Cbq4zcFsu2JWVDHlZcrNvqlCy8Ux0g6Ra4iEJQO1z+n9F6iucYfTnMxyKFZOBYdooWVQaIPoteuV+BdWtuhx8mkfsLiBRaQ49fD4bD/Kz2IFMb6nKuhdisbuVNLWKGE8WlvzGyZMzAZD3GJOGxE/X1uyVEKKKWHOX3sHQD9O9PgFLYT3olHvTAd67nznvii8XaOylMXP0vc6R2e8+umkvOnkDm8eG7t0h1/hioUNUBCMZjlwCAtRU9VUHM0UX1q5Wgx3zov7V4XgOT5j7ad/i79jaCpPu9cq9vICmbAnsptHaMk3l7VUsMAnJgl3J77zrfrvza5My0mPas+iwkMVRAZZbIzwSKvL3JK7durqA8vFMW/Ji55vQARfSSkglNBiRzaXRaGW5PnmGoDWMn/y2Zv0JYKbyewgvofm8Nw52pqjHb4BKdaboEvuPvQ6qW2HMJPIPmyxzYn3S4cbR2CHzZzjbVAM4EYoVUUUXsygk0HE2/VeN8FvZIKEy4xFVZN40/YD45PGEcLxscAJ5/sbE1wqfgzXJogoxoaVH0tn076DmaV6EeBJL2wWKEayfVL2TlyJuQG5JubFWrY03LN+9n6LYXSd7AGBzrL4QmVSi1Qr71kDCkfhx58GHFSD9aGsuX84BI+0joXc5KZ+xV4EFrhASkmg6ATpsstyokOy3Lg/TQIc5eAFWNjag89cT7nAvjteS08HbpkVZQVuDOIfLx/YeFvD2q0iqYdADlndT1MvUyWjEmiNF3lUlnY4m8d0gZzzJrXdtLSzSdCa2nczWfArwjwGVB33Pj3yMBpCI8lReLQo5cxt/OGMI4AG7Y35fFnVEHotEx3MUZdtI+fhcZ25EbHw2L6JZ+KF5nynMi4W4d0FHF6LZkGG1r92BnYsc5sWBRVGCDUbzXEHAqkHEuWlpiamITRMJK2n/ysZc4xVIWH6LOsZhvRmP71u2LGtk6ZRjaRnLq+Tmy1pjLbBSKJGvj1/qUf/vK7CLdrmRHEAoGB6tVgOAyUgHialywIEvxbwNe9GoSee61b2Ze7ASgJQnxMRpR86WXMI9g75D55FJdI9KYGOMnHK72cT0ZqDF0NasF9XhFEYmMQZZ4itKV4N1y24PzfQSE4k8Eaq8aWFF5OZAsW1CqWFwEguSNWQEquhuxWW79t9TGylsSQX4aapAtf4bZAXWOFWNF0IFzzpuY8oP1aelq2ZxPgAPp+bZQ+OjGuLZFtpO0Cr3i14deD9WGg3OtFZHQEUAiRdzbj1MjGncNOBnBFVnlwq7g7eH5c1yJCQDGc144jdG80xqIlH4sQhiQKJVdv/QgGiiH+GlTdMCquyMYFxOqYC5oM67YxuPpWDFzpHbRtg9/ieSvarSJIrfJ7K6uIzegYCNcWYk+OzemavojoUNDRHEX/PdcOPTFiddH6Aav54V92RB47/KBm3Z4OsQvyZ5f4W2U4zXTUlPSUZppqMRFCyTXltqbN0a1QbBochRN+uPmooqD275hOr+CesU6soVo3X2M4Ku5PqqfQj08sYIla0BHQYhN4imV1N5YKP9uAVJToGIlY2y82raYEX51UCANpIw6bYCYQ1oIHTzmMb0/x7oR27pOfVxS3JhsY0q0QU7sYOAK0AKJtGqY6praMaBM39hvFbFaillWhf4NJOcVdVzK6HHgOwusJvWG8B1vxcpx633Ck/0XMGr8t33lIJCC9LqFPjNUedJFmqUqw5fWkwvBWgNyKTad8h6hSXGN8MfKMN0xg9vmtRWdePqeLTTGzBXhLmfzWn7wza2nP9zGlnDL7tyG8HRRSl3hbHK4DaT4XLOXh8mb9y7hkDakUzs2VpYeXEYFZmgbOATQ+pwXOQZpoUhSsrZT4a6Y6L8zSpvwadXxV2acpIi45Q1qdPPx4VTs/gv9wGmKJxv8gknb8soAM9cWrOEetV1uSvz3dcHpaVrBMx5/c9bCXmEBMA024ISmC2wjfHeBlpvwMpSiIdgGEWYhcYDei5adX5gnW7/Z7nQrtLKi7I5JJtfH1XfHRcyOgeSKCoBwAbJi2nyevsV7dcl9BhQXe6Q7USkgWgAchdjbcxE7Sx5USDeXGIBvo9MfQHKQNGWTKV/ZC2y/RmybH83j6qi/8+lnOXue+HnlI1C3Gtvuw0jfWckwyNxXbE+jePA92R41ap+zinDFo6lOzF+ow1RrqnwkQZY9QcM0Ej5MFp+4oHTUaWMITEDyqWBob3UrvaZGFLe/pMkqDiFaZjsPR4jhtuA4rhl0oLarOCOCznHL4kv6P3xQpmAEn1DT3TIBjGrQU5ZlApIozIWWztGdVP/VeHST3kH8xiREE58M7O4G1JJ/Lq8s1FIyRJn/+KC0UptVTkCDkgpcm/oH1xyHmfOGYRfkfp9FFOv9uMd0dcLPrms+c/giShVDmuxbpRP1Hh7K2lWx4pB0Zh15PTxJF7lFh3tOh82SD6qmoXZx0fPUPlCT29GwaKLfcgwUTiGYArBfyDOiA2p0R9Hfj7DaYALbrCIDWBQs+e+V2V3mqP/+Txfk8ROfi0Wq7MwsAKmGjMnd1/c+IrVcPkEIgvNZJ2sshUE9KZ4WH0qqrWMqfcUWj+OLf3z3KmvReMEm2YkTkDHfHvWRbtuxQp7B1imO3TaR9o7jjoeCC1i7OrgIgJILU5oXcRPbRYEgLAVAcqgSzrQC4kYC0557l+nUD8us6SjjFyrMham9+XlKnX3gGAAfvM9R5K51kw+U0tZLCyus1dYdf270gLPSJwbkYtMt3ndajQNj6sRvtdrUr1LRRo9xBOu+kSYKNQa8mWA82mZAPF0qvPbenJOKUgvrvHXjCQTY/NBtR/F++N3OCgGE0B7grCxMu6C2FqelaY8wBKYGzUwQPy6dKgVQ2c3S8kom6wyzflwEYP/bxmqpPwcyIaILgiOzhNdGGoJILKwh+8pOfBqivxus0j7Cd2mjUZeXqICBTfr1kNuFyP3rGRRGtqCaBgzgMwy8r4cbLlR7C9AFrpWk8G1MAKTjNLeDxacZ66Fv9tuKCHnE7ZMJMxx8ztHXi1A112OHHt9rRShIRZVP7oqsjLugXQBBEDaGggHt50eOVEvJDpyQ8N5nDx16gN7WTn12XWFpdUCV8JnsGehJ21dQ9c0kM7uisLbQIWVzsxj2Dhd6gTzn5kaFIzIQxlzTpqD2O/NSpaTvJUcbhnSteReXhuG63S8uvFp36D7WRmTscKmuj1Mr6kCJlDqwcFjD41GEG/+nR5nrhyWa3/Sn0mxl5q+joG5PSz/QijqVbihMAmQ2OdtJ1L6O013rNdn1b65YcHIdAiC7rwLkB+UikNUwGaVmbu+3zqCu4tjHAWJCogR5RJyhS5zbrPxSxAIMRiR4Jzz3yahM1vjTJ6Gb5KGnUt8MUSn/CftnjIMuyDa3oDGnh2miXzli+jo/A8oyLqoUMMHtasRZpfrysSwYa6yZEMf8Akk/6/szl07a59AhdmHDFKL5FE6WIsc33inwRxWOdA7ScTvEO6nN7suN1C4GtWQQa/md71QcS4UdU73vKRyvhOyi5oMSNAIxvkp+hin4pnLUFhfJjGPa1/560R5Ax1kIigtYGwvBGV9ErkkZeTCY48hQwClUn1gE1bhz40OOAhAfO2PLkxN9OaqlOcbntjCoKOzAQ8qoAxKpwyQywSkQaU7l2QAAOHSvrg4CZEu4A8NajEDrerPEauaIF7feXCC9TSnk0CH3ITF3zjqtexn4mgVnjXnupAkqjVHq/P7TRpHe/SHYwVsT7DOqt/c4S1ut8323Ie2ffkdY6pVSIUFcgbHlRbMIaF2cmqDnv7PFyuBs8YtbuuSzYHRtkadmtgN8/mJacwh6yYB006tC45iHWAaf+mo9C9KniftD6FzlJWMI2cPadb8IOOQLq87j+sfQmCxF28khqV0uVtVjgOjvqnTYv0EfC5r/zsAosi3ZfAPBIMct6CQu8kLfTNVoAIie1bDgYhZ21BS53X5oJAtUbYpy4I99S+gc5NCjujQLhhXOZeRwjdKNfDsUDrRPc+QdeqmRKBFVoIdpfy0mD6cpBa8kxKFT7ty59+FBb4T3+CGIQyWflv84pYA34u6WwH8Xb4utfLaCTRxnw9elwhlSVUt5Fq8t3I6HAJLkiZNXuWmhmnGfcs/wAcLQrMrVvByq7CX7o7yhwQX+W2UzhJAkllV07VXCEXu8RF1D9nO9YT/uzllTL+cJtFWn/hg+6aBeq/Y5vfQWqstwyqEqYWeF1Sqo36GObSj52HEtc95A0rsbDZ99GNLW9f/cMzA2bqEx9khpUvWKZcROPVW+n3Vp4HEZWYAF5XfhDt8jbNYEyCFqv3+tsEhtW9wv3Y0Q9H5VYxsAeAcpiWJU4S+pqAFvmjdd1tIxXZR61JrX7ZCzbBtDUMtw2JLivCSpgef1IIiaK9tp24DTb+B/sWEg8JpnFLRlCwO3CjZ+7JQxXLzcXGq76OqkecUsQJJgKAXfQ+lawF8qWAJG7rde2tRm+Ya8lnQmyKUH9MV2Ou22aWzPfUUnZfWhGK4ZlSsJcSW93rjTbmkP5UEywBqxspyYj7Q8z8Tf697dJY2gPlieZ1lNRxaV2Ap9OBTw4aWf98H8PyBFws7SEjx6H2JuyFbZXxC41I4nsHedRj4Ohe0oZ5J+gtVV74S/ddhnh08ULHtuoGSw2z5AZ10JGC1JQKzI5aiNzWuR9Xo8UJvfP/GlI/InN2gXjpMqEW/3edT7aOr5QX9PPh/zbMonTCPze/lR21ypWAZzMHrivHPbs7H4tAP4CsAiFuEMqIWhAo6TgPcz21nGz2/6vTCXMcclTboUURfQztNmWIUq8CTopb/2fnXiEuuTwFHHQuR6Kwt5vbDc9nB8IAi4AccovgZJ7jxpToLt/j8UpW5Te3ArmncvMiBNnIGB87QZCNQrykvYwjwd3/4YSJ5euOlfiSMjsQ4gsceueQ98o4HGfCm0HtSsPyjM6az7VL8eeyjmDoWKTKJsI89QJ/9PiCyOhI6eOK1hSlxONMuytlnz367fg+0k+XzVqHdcCUtR5UjhDePG9GxZqzD7LSXoByCEsA4TyAPRfkwXjuDqSFkxCkJu5AkN3c2m6EIlHMWUAdJWVvNhjzVRKWTX/pwX47d0C6XDZpFSsq3fLO6yLhzFVXza4S9/8Idggse2ijtiV0iPEnz6jHFVEN9UCUWn7LOhbKSdJtMnZSr1rXhYqM6mmMUqSQOf/xtNiJjgNm7f/83yJgKAAJwyWZVUGne9hSO7EZYINU7NkjKIr5IRP4YCR3nZtriWpiBCT+aj8Q9GqKbkHoHASYRp+5AGolp89XW1OPOunmu8cF5s/qX7f2IA609AI4QsM4gjQ6xzq6QIXEB8lWlVasLlGyHCyBTKjnnaSC4B2WoxaJSqVFpFbEDoLcFNslT/oCbrdDtp63AmgA0bJW8yQVK6EspCc79eQbpSaQCSunHhbszNi5bTLCROoLHOzNXsFmg6r9kB32/SuudwFzRU/f/KCt4degP5gWdrmmO9vsaddO777aobuAhDhPm6Jr+BikCLuoLYaUB02Zyj6xR/Cmd4i8/SmwSfrQIFGLswAABMvntvCjHUUnGHE3hpZOd8eIGwqZAUg8kMkLrbJlu+rEDnK74hwokrnCLEP1Fe20KO2bqIomUkNLymnPCHFHsxWaZTXomok2s8qN/zS8kIozVA+nIY/mah8XnJZ7RsBfTWzKUFaJPpyaEiU847k2gMaFssyqlt14qckLUjuLwqCLXfU73byJ0NuCnvfvoVGH32lfrCOz9E2DuZwAgA4lUGrwKkMIEJ+Ly7valcLPjkzWdgztOmR/ByJIP+VTu9rVP9V0BM04qf+y6ueiPGdLVrQNHBJvNb/Q8BNsfjlot1UFkRJNfRDvYUU0G3yz1e4oQyQ9gnZHaxH9KIag8u0QBp5d4Ow0JisJVN0mdZY0DzEUhYwXFUn7HWEuel4pWKi4SZHAfBwQ83DPdjvc9k7yRJRojcTOHIcheXpFFpbU13AXgnuNA+BP82QNxNSX26MGSDUG+0rCW0YxECc2X2Y2Y/7KcCQ/X2JjFLf0u+lkOAydpx/YydENd9IwpyfDBHc+tprjFWvY828h9H9+wCI6BjKbmM1CaxPqwSh3wcrThbNlHKWn2zOO+ZUbuMysxsudKQeqL0/MZXk0n8QEcABVgW94irB4zGU68TNutnVdUMX3DVf24kl+MYtnRXrTcLmWu7EB/ZLo//EV/OY/AAR8erUqDweGfBi4qB32nECCQW/zsagGH7sVzO0z+dIc0uFZELuKQdEv5MTLQl4JE70zufRwby3MHBsnDWA4klzAfa35jMw9QLnsXoFcEEiMCWExYPfbvxs80NHhuI/sPMaw3KWKsJIo/LXX7X+TOsQufEbU6Bc/QTMDPUHP0hA014RhRNXqbNoE4oUaV3ABAQvp12VgV//91wiPX8Lwo859O2VkfkUtRlXvShqSbD+TMwphTvwOFjEifnBUgPWAc3bxqNqd17FUxR8hAJAvU5KWiemwURoOB5uJQC6vItHrlDI7feviy2dyvH9T3QQEUi8YGiINoQEuusbteoU47MeRoH/B49fjR2R+5pK0hTJx1Iprv0zCpG1UiuuCePqIq24tbxGT2rUqVSRqCwEz+UTa8wZGnV+coUY7l4MmZf7FPuDQUj7x76qdHnZhIZWWrsVkQygs1TdK8/3kBm0yIHXx3237ZL2AcYfvl6VBib/snFC7twNZ9kazGKNFGtVt7WfPYU4taMFx+iHnJLDCmdthHxT40t7k9EnxQ5MKzVpn3eI4dvBaWfVXTqarO586AfASolaoy8iKqbrwAqOqizEKQO3PaaCj61MprzAxNqmS+GA5ogLFPi5s8qnuh6aR6sGYw2F0NH95Lsc7uJY+uaVT9PTLpUBnRaNqcerYSqYXVJXADAGLBSIy9LqgSSfxj8gEy+HI7Cc4kacvOMTNFB1u7FRXrhgvv6eO15oATkRkOoZS/lxcoxyEONRVTekjJXeG+wQTTBjPxak7KLMmEYaRQ7Ajv29QAz2zwcfuXEo37da86luLoITt338dPH1WU5bCokCpc4CUHJWf++4BnPhHxvMlEUB8IQ6eP6MRUSJp9FBqFVFuAqRHfja+q25ZhW8dAtFZ9bg7Ay0N5ojqCdhAma3AWYcMheuSAOWCUDJGbdnIxS+q/4G/mQq3dZLHOLuNwJHvWs4fJ3rPl7MbW84J1i+KI0kBHaNvW8rGTt+LIxxv1PyeBIF6mhWtPcGLp8li6cm1DNZ5Hp3PCBoCeQ8Uwry+zdXFHCYtB7Ucut5IhpGEG8lEzBwfGEjKe5VCSuPt8DM/gZn0xQKl4VmsRDOofzLYyirGALxbwWTIPCL41at0oTCdx9pPRaKGEUexi3Kh1lnuBKmVo7G1TN0S03PDcbqKnByxARRlj9wDmMbU3Cr6Oq/vTKUZDqmvocHZYNILbgySFpQZn7DihzxVP+o4tqmqlpJGu6Hl1aTun7obtO5UMTAHHqWNrC/gLBp+7+2vaSbwADaxMvvar98BHUikmUC0NnwTiI25857ZtTqqq8UhLDekNzwDM+FRPBZVnnnTQ4osTnHCynB9mS6byEwl6moxkHPN5BiGf4vKddj8pOqy1sePhYRyOEAHqNK7hjE5rtl+ljIi2tahiP722ZJILQ5D30YzOIz7KM+Pc9HyBtUDYLa6I+b9dKplOaWHAiQlSMGrjphQYhRY9qZUa2PJ8UZ9mC47XRVOI6jDzojFPDBqZqffDTZaZGqSV4Uw5mEe6wXIkp7A54Zi40xJNU4HcSmLFpWddwS7MX+v6iVpfZ7co2JdAKIHmhSBVAcj0qdLbWxjx59uUltl2wSHoLVKFFkyE+GixIw2PJkl22o42rRwMhyALd6Axcvnp+o9JyJlW7A3NMiYSPA6BLvPfj7Gm4IbmTLK1RAlsYEDaFmCKrf9CRLPhaW9BWUVAOpBTeNZOEC0dVslK10F9vHfZcQNKNsfensELaDIabVW8rwRQO2AGO11n/CEwywgPadapEUuTs8I+HiawG+G4MI2FYzPN2hUus6AYu9zX7snI5sHtF8fwpvVktPGvy3P1yiCHuMEK8FFLBb8/M6v68DCFXiJEQwBd9iQcWeC37QyiYhSiT0rc3Y/0i2ZmHxuIcA+pt74PZNNtkMc6tsBGazrfVpjlqlQNjgS5KYK/3ewYbNW/dyzM8COuRlEtp3TD6IIWxdxkike9UxjRKtgYFzXWkLm9h46I5yZbMLwZMr1RpvOucOKU3qWRmLFvqV5eoWuPx7KYmuqGuj3QkHCioZZRi487Nda/B4gMFsR5XouefFEGATwttu5Twq3mBjQGztpI9ykVNX1cby8O9Zu3MQuCSOemKh9ddNzU+RutuZwB67cpeadct89n6zGEnTozmY4BCbmEJ2GjHykunkaipsE55tHuTw5p5Iay8e5uyiceJuqr4iwmGTlVy7YJa2iGm1ZMlbbRTXjLLlYjlTdt/DuY6SCIbkTH0iaBaWcQ+8WeArYTciegK28V81qGXAoXizA04hcXOaP4Sv+sEZlkBG1gqUs3+/26/Y3B7stRLdKx2pANHgjv4robvdeGryXjS4P9ISuPiKSXl0hqwZ6I3RzJUj3MbVwE9Jw4JOh8kaB2i3lutBv/I6+B3AfdWQleFDg9gTAeFFbzIPZ3BqMBt6R902QjJO3qgcpQI7UbZZ97y5OT6Qzn3Zaxd4yl4q2jN57g2ejPI5W6ljjOQdZAn6ADyxEcLi+DPS60EA/N3CCmJv7kG5svzPGnLt6bg6f3yRIpJdUV6O0qp3V8Z5zkd7KnGfpBnlVXGptvZknBT1lKGPi80XNceL5P8tWeEmrVndNCVkgqYr9PgW/BDSlZYBTcbgEw+cURLz7638bSnB/5dyRzIiGsBW0zR2sMSjRJAYKYNvMcdrjtY6t6aNpMXEGiBQNO0/1WfvkBPUHZsf82FeLy4KDq3qRPc8a6C7hG9r1AAM3ZhAthR0U+al6JArJxx5gHTMOYnvRnJ1iWHhPKY43z0M8LGCzFblDMS+0hLW1APVmXG7sOecOtKMcHwixoAmDFTTDkC8O2cTs140eJWSg9Qtug5H73WmlzZ+V4VCUj6Uc56YU0MnMDWdndy1z0GrtZEyob6+xXVWa6ynlK8krqf0PXbNOMIJzMX/87FnW8ZZlLW7TYKQBKyRyGPby9av0K7GQUKlQIGIhxyIXoIkPpBN8PPzW/xqYyDzomnKBfX/AezUpJvOYA9YHv15gPk0I/INXf69rPnnuLonrjYMrZVDiyG+IEZtddIHxUayfElf6r2lbVMgll+6rV/FVJaUr7aJKslsogluTtjJAUbuimbLHAlJbMUNWFM/ccxhsegnplHu7I+J1nd7q1bpuK9KLnAThl3palHtwcynjMOybKhs3fY5Aapreuc/RsDtJu5iREVxwcpQ5+OwT2k1lLtS3sWeq9RjawHzFGQJaOZVL+i7HTHqqiI7Wj6klooQav7LFSn0c4ZfEdhzZb+1M/9V3dPEkzqlWT7JeBI2w18Zn6JSGQlns5hNRZ+ZsVj9a10AG85XTWnsju8rbKXor/OLAtKKu/ewEvOxQ4o0jX0oWCJto8EsIJNWcOv75jZ39D/IhQbRHfl1QV3E7ScorjkrjEW8HjSwLqanGblCwHTZRNkFdA8hA60NGolAxiWkgk2YRPFezmwAXi6fi7YxQWPYb+gkYStODkO4F4SOkZFKIl9XMO3nM0cWftmZ8b0OEWEjevE3svz8hDOorXFWwnLaodnClQ/5Tr57Z561md7gRyndRUt7nTvsA2IHnfAWC9FOBJH19QWbOJGxx8TKCcOnaytScmCEu/yd0pTyLqHdqr1MZn4MuaQDVGKpoa/bJvP5le18YKb/8lTpQM7LYJz6Jf+GEiA1BudwSmRENRtCjaCqD6mG77FRCURLxYOo00qAXJ9JwFWfA3W3i53fdt61diqFr7sOlfXOfPgaC3iPNH8j+ceh0ukqv3NOdYt39bHq6XSp9m4suYP6dG8MjxAZFuOG2VB+BmCexen+9gciZjELH63JkVsuESgAoRmNMAtw/ePMCPdym5htpUxhO82LgVwBjrApXO61VQmd587YlQ1kN2AKNh4WCHedBBHgxeGIQ5uGNikpwirYbtMo98PE2Igw2bbgls23d/rKiQnzEGw/KNo9rtUaXU6b8PWS60MIxoFBU3QIDHKs42REqQZBEMv5ifToe3ROOdBXDMSgBQ4xzD16VNizLRqcrD+s2RjldIQ/l7pPsE/vFLY6YU22VZDhytf4FBiJqG3mo3xKshpvbhSMQpO61KyDKxc7g2whHCUvxIIB3Cn2EwwNiW1n6rf/4gg2Ww6EGOTStXOsGKtLGbFt5UhVtPGQvvGOgDAggaggWTIyXH3eYaNNEL2QVyKQA69IitvOCeLd8XD3IMofdtO8siQEsKrL5cbZaSbFwCTap4SEjVKg5OYNZuLyuLq6FDGHxIRglmG3mhSk2wOdlO08WgjF8TcpI9zY95MEDYuxfIeBnylQC14i1v+ir7RW9WHnZ1JVAJXxkCyUzW9LxPsVnJJpHFdMwkhGJ6DPWJoSJljUZrycbOPNM08h4xxzv/rmBuSTrFPhXHE686jeNppso9UmEioPyba3l++EXZjN/zDRHBYtintnaBeO2sHIMeUPsSaWYYaTU+XD9x3w0jrUdQhfDISxOPh0YYA5gWW+mwazXKaARiwSlIKg+5vJ75te30x7ehYHSMmn1iGuhOugyV8LAd9zWStBcnDS/MpiLds6Z2y9MaYt7X2I2uYXg87v4kmuz2eOCA78X9b8BX4v69yQ7vo/plKk3wIiQkqy3QcRxFgkKd+k6Q0f5QjQSJp1q9H3m2zlUrWIEEBpyguBPdGT/kkowITACrHFOgXvqSIVOn8cuG3v6mV0OpTmASKS4vI1Xlybzrnm9TqpF2Am7iWMFWxjQbCfyPR/8FKIzXeRCzaUQrnSsEm1b7hxXbvHBxpvrpT1xfXaAkQVGwbXG/+nSn2tVsEM8cNKun51kU2RNHJPMrNL7/pfZ5Y895IxfD9Q0DTqXNTnfl4tr2XgZLtBqs/lL1rl9VerI6QNcUVGhEBGAAtDkCzwDgd411hNtvS/vtgLjyGBbO60/979CBieKn1IZanCK4gs2V+YT1cWA4ZFzIi7jGX9KIic8sn7UNfCd8H+NO0gx66NZ10ypAjr4CdCRQxuJpJJE+lYd+Y3qhH+PAeY4hjih8WTi/jIxqwsk0FyzKL8sTxmVl09mj49yQk374oQJHgusXxzVsC44gwmSp3VFOuxLrQZKPZE7R11f/gJvliJxZ3b0rSoNbInxnZmMhtkDDXDkdB90e4aNc1dTkz/fhQaaCSI0xLzeTWx6O0EnuESDLM6t+jY79J8omZ+3Z6/02C3Ynn3ZjZK/nfIaqA8Lzip5LpXEbUxwAAA" alt="Portrait of Yassine Bensaad" width="288" height="360"></figure>
+  </div>
+
+  <figure class="plate" aria-label="One sentence, three grounding strategies">
+    <figcaption class="cap"><b>One sentence, three languages</b><span>Said in a room with a single door</span></figcaption>
+    <div class="ex">
+      <div>
+        <div class="lg"><span class="num">(1)</span>English</div>
+        <div class="gl">
+          <span><i>close</i><small>imp</small></span>
+          <span class="g"><i>the</i><small>def</small></span>
+          <span><i>door</i><small>door</small></span>
+        </div>
+        <p class="note">An obligatory article grounds the singular count noun.</p>
+      </div>
+      <div>
+        <div class="lg"><span class="num">(2)</span>Moroccan Arabic</div>
+        <div class="gl">
+          <span><i>sǝdd</i><small>close.imp</small></span>
+          <span class="g"><i>l-bab</i><small>art-door</small></span>
+        </div>
+        <p class="note">The prefix <i>l-</i> is described as a definite article, yet its range of use is much wider than that of English <i>the</i>.</p>
+      </div>
+      <div>
+        <div class="lg"><span class="num">(3)</span>Tashlhiyt</div>
+        <div class="gl">
+          <span><i>qqn</i><small>close.imp</small></span>
+          <span><i>tiflut</i><small>door.fs</small></span>
+        </div>
+        <p class="note">No overt article. The bare noun is nonetheless understood as referring to a particular door.</p>
+      </div>
+    </div>
+    <p class="tr">‘Close the door.’</p>
+    <p class="foot">The three languages achieve the same reference by different means. The question my research addresses is what these means contribute to the meaning of the nominal.</p>
+  </figure>
+</div></header>
+
+<section class="band" id="research"><div class="wrap">
+  <h2>Research</h2>
+  <p>My work has two strands. The first is descriptive and concerns the grammar of my native language, Tashlhiyt, and of Moroccan Arabic. The second is applied and concerns learners of English whose first language is Tashlhiyt or Moroccan Arabic. The two are connected. In other words, a precise account of how the learner’s first language grounds its nominals is a precondition for explaining the errors that learners make in English.</p>
+  <div class="two" style="margin-top:26px">
+    <article class="strand">
+      <h3>Nominal grounding in Tashlhiyt and Moroccan Arabic</h3>
+      <p class="q">Is the bare noun, in a language without an overt definite article, neutral, or does it have a meaning of its own?</p>
+      <p>Tashlhiyt is commonly described as lacking a definite article, its bare nouns being read as definite or indefinite according to the context. The prefix <i>l-</i> of Moroccan Arabic is described as a definite article, but recent studies question whether it has kept its definite value. In both languages, the semantics of the bare noun, the demonstratives and the indefinite elements has remained largely undescribed. My research addresses these questions on the basis of native-speaker judgments, within the framework of nominal grounding proposed by Langacker (2008).</p>
+      <ul class="keys"><li>Cognitive Grammar</li><li>Definiteness</li><li>Demonstratives</li><li>Attenuation cline</li><li>Count/mass</li></ul>
+    </article>
+    <article class="strand">
+      <h3>Acquisition of English nominals: the case of number and definiteness</h3>
+      <p class="q">How does a first language, Tashlhiyt or Moroccan Arabic, shape the acquisition of number and definiteness in English?</p>
+      <p>My Master’s research showed that Moroccan Arabic influences the acquisition of English uncountable nouns, and that this influence is strongest at the beginner level. Moroccan Arabic productively pluralizes substance nouns. The latter stands for the pattern that beginners transfer to English. My doctoral research extends this question to learners whose first language is Tashlhiyt, and to number and definiteness. It also examines what follows for classroom instruction.</p>
+      <ul class="keys"><li>Second language acquisition</li><li>L1 transfer</li><li>Mass nouns</li><li>Proficiency</li><li>Pedagogy</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band pubs" id="publications"><div class="wrap">
+  <h2>Publications and presentations</h2>
+  <p>Each entry gives a summary and its abstract.</p>
+  <div class="filters" role="group" aria-label="Filter publications" id="filters"></div>
+  <ol class="plist" id="plist"></ol>
+</div></section>
+
+<section class="band" id="teaching"><div class="wrap">
+  <h2>Teaching</h2>
+  <div class="teach">
+    <div>
+      <p>I teach English in a Moroccan public middle school. I completed my pre-service training at the Regional Centre for Education and Training Professions (CRMEF) in Rabat, where I taught two classes of 8th and 9th grade for a full academic year.</p>
+      <p>My teaching rests on one principle, namely that the teacher’s role is to facilitate rather than to perform. Learners learn best when they take an active part in the lesson. I therefore keep the use of the first language to a minimum. I make meaning clear in English through visuals, gestures, examples and context, and I use translation only as a deliberate choice.</p>
+      <p>My research also shapes the way I treat errors. An error is not a cause for embarrassment. It is evidence of how the learner processes the language. Understanding why a learner makes an error allows me to correct it in a way that the learner can use.</p>
+      <div class="ar">
+        <h3>Action research: oral corrective feedback</h3>
+        <p>As part of my CRMEF training, I examined whether the type of oral corrective feedback affects learner uptake and error reduction in a middle school class of about twenty-five learners. Explicit correction produced higher rates of successful repair than recasts. The qualitative data showed that learners often interpreted recasts as conversational continuations rather than as corrections. In other words, they did not notice them. The study drew on Long (1996) and Schmidt (1990).</p>
+      </div>
+    </div>
+    <div>
+      <ol class="tl">
+        <li><span class="d">2026 – present</span><div><b>Teacher of English</b><p>Public middle school, Ministry of National Education</p></div></li>
+        <li><span class="d">2025 – 2026</span><div><b>Pre-service teacher of English</b><p>CRMEF practicum, Abi Huraira Middle School, Rabat. Two classes of 8th and 9th grade. Lesson plans and a criterion-referenced Global Test aligned with the official curriculum. Sixteen training modules, including classroom management, assessment and action research.</p></div></li>
+        <li><span class="d">2023 – present</span><div><b>Research assistant</b><p>Mohammed V University. Guidance for students on research methodology and data analysis.</p></div></li>
+        <li><span class="d">2023 – 2024</span><div><b>Teacher of English</b><p>Speak and Live Academy</p></div></li>
+        <li><span class="d">2022 – 2024</span><div><b>Private teacher of English</b><p>Children and second-year baccalaureate students</p></div></li>
+        <li><span class="d">2022 – 2024</span><div><b>Volunteer teacher of English</b><p>Moulay Ismail Dormitory</p></div></li>
+      </ol>
+      <h3 style="margin-top:26px">Areas of practice</h3>
+      <ul class="comp">
+        <li>Lesson planning (PPP, PWP, ESA)</li>
+        <li>Criterion-referenced assessment</li>
+        <li>Diagnostic testing</li>
+        <li>Classroom management</li>
+        <li>Grammar teaching informed by contrastive analysis</li>
+        <li>Oral corrective feedback</li>
+        <li>Action research</li>
+        <li>Research methodology and SPSS</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cv" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Curriculum vitae</h2>
+  <div class="cv">
+    <div>
+      <h3>Education</h3>
+      <dl>
+        <dt>Doctorate in Education Sciences, in progress</dt><dd>Faculty of Educational Sciences, Mohammed V University in Rabat, 2025 – present</dd>
+        <dt>Master’s degree in Theoretical and Applied Linguistics</dt><dd>Mohammed V University in Rabat, 2022 – 2024. Thesis: <i>Acquisition of English Uncountable Nouns by Moroccan EFL Learners</i></dd>
+        <dt>Pre-service teacher training</dt><dd>CRMEF Rabat-Salé-Kénitra, 2025 – 2026</dd>
+        <dt>Bachelor’s degree in English Studies</dt><dd>Ibn Zohr University, 2019 – 2022</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Training and certificates</h3>
+      <dl>
+        <dt>Research Communication Labs</dt><dd>Taylor &amp; Francis and CNRST, February – June 2026</dd>
+        <dt>Web of Science seminar</dt><dd>Clarivate and CNRST, Mohammed V University, May 2026</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Languages</h3>
+      <dl>
+        <dt>Tashlhiyt</dt><dd>Native</dd>
+        <dt>English</dt><dd>Professional</dd>
+        <dt>Moroccan Arabic</dt><dd>Native</dd>
+        <dt>French</dt><dd>Elementary</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <h2>Contact</h2>
+    <p>I welcome correspondence on research collaboration, conference panels and teacher training. </p>
+  </div>
+  <ul class="clist">
+    <li><span>Email</span><a href="mailto:bensaadyassine00@gmail.com">bensaadyassine00@gmail.com</a></li>
+    <li><span>ORCID</span><a href="https://orcid.org/0009-0003-4450-0453">0009-0003-4450-0453</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/yassine-bensaad-9a48522b5/">yassine-bensaad-9a48522b5</a></li>
+    <li><span>Affiliation</span><div>Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco</div></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Yassine Bensaad</span><span>Rabat, Morocco</span></div></footer>
+
+<script>
+{
+const P=[
+ {y:"2026",s:"presented",t:"The Influence of Moroccan Arabic on the Acquisition of English Mass Nouns: Evidence from Moroccan EFL Learners",v:"Paper presented at the First International Conference on Developmental Psychology in ELT Practices, Faculty of Letters and Humanities, Chouaib Doukkali University, El Jadida, 25–26 November 2026",sum:"A cross-proficiency study of 73 Moroccan EFL learners. Transfer errors are strongest at the beginner level and decline with proficiency.",a:"This study investigated the influence of Moroccan Arabic as a first language on the acquisition of English mass nouns by Moroccan EFL learners. It examined patterns of L1 morphological transfer in the production and metalinguistic processing of English mass nouns across three proficiency levels, using Jiang’s (2000) model of L2 lexical development and the Contrastive Analysis Hypothesis (Lado, 1957). Data were collected from 73 learners through a translation task, a grammaticality judgment task and a multiple-choice task. Beginner learners frequently treated English mass nouns as countable, in a manner that mirrors the productive pluralization of substance nouns in Moroccan Arabic. Error rates declined with proficiency. This pattern supports the weak form of the Contrastive Analysis Hypothesis, and it suggests that explicit contrastive instruction deserves greater attention in the Moroccan EFL curriculum.",k:"L1 transfer; Moroccan Arabic; English mass nouns; L2 morphology; proficiency level"},
+ {y:"2026",s:"submitted",t:"Challenges in Acquiring English Mass Nouns and Their Pedagogical Implications for Moroccan EFL Learners",v:"Journal article, submitted",sum:"Identifies three acquisition challenges and proposes four pedagogical responses grounded in Cognitive Grammar.",a:"This study addresses two central questions: what challenges do English mass nouns pose for Moroccan Arabic (MA) EFL learners, and what pedagogical implications follow from those challenges? Although the count-mass distinction has been widely investigated among EFL learners from typologically diverse first languages, the challenges it poses for MA-speaking learners, whose first language allows mass nouns to take a plural suffix, especially with numerals, have not yet been quantitatively documented. In a cross-sectional design, 73 learners from three educational levels, labelled beginner, intermediate and advanced, completed three instruments. These were a translation task tapping productive knowledge, a grammaticality judgment task (GJT) assessing receptive form-acceptability, and a multiple-choice question task (MCQ) measuring form-recognition. Three interconnected acquisition challenges emerged: (a) frequent failure to produce the unmarked form of target mass nouns, which may reflect transfer of the Moroccan Arabic morphological template; (b) residual errors at the advanced level, on all three tasks; and (c) a knowledge asymmetry in which mean form-recognition scores exceeded productive scores in every group. These challenges are interpreted through Langacker’s (2008, 2016) Cognitive Grammar account of bounding and construal, Talmy’s (2000) configurational structure, and Jiang’s (2000) model of L2 lexical development. Four pedagogical responses are proposed: construal-based explicit instruction, contrastive awareness activities, proficiency-sequenced bridging tasks, and a spiral curriculum for sustained mass noun development. The study thus contends that an accurate diagnosis of where the difficulty lies in the learner’s knowledge system provides a principled basis for an effective pedagogical remedy, and it calls for the experimental evaluation of the proposed interventions.",k:"mass nouns, Moroccan Arabic, EFL learners, acquisition challenges, L1 transfer, Cognitive Grammar, construal, pedagogical implications"},
+ {y:"2025",s:"published",t:"Exploring the Acquisition of English Uncountable Nouns by Moroccan EFL Learners",v:"International Journal of Language and Education Research (IJLER)",sum:"Based on my Master’s thesis. Moroccan Arabic negatively influences the acquisition of English uncountable nouns, and proficiency reduces this influence.",a:"The objective of this study was to investigate the influence of Moroccan Arabic on the acquisition of English uncountable nouns among Moroccan EFL learners and to determine the role of proficiency level in this process. The study hypothesized a negative influence of the first language and a positive influence of proficiency level. Data were collected through three tasks, namely translation, grammaticality judgment and multiple-choice questions, which were administered to beginner, intermediate and advanced learners. Beginner learners frequently made errors in distinguishing countable from uncountable nouns, which indicates a strong L1 influence. Intermediate learners showed improvement across tasks, while advanced learners demonstrated high accuracy, which suggests that proficiency level positively affects the acquisition of English uncountable nouns.",k:"L2 morphology; countable and uncountable nouns; proficiency level; L1 interference; Moroccan Arabic"}
+];
+const L={all:"All",published:"Published",submitted:"Submitted",presented:"Presented"};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fl=document.getElementById("filters"),pl=document.getElementById("plist");
+let cur="all";
+const draw=()=>{
+ fl.innerHTML=Object.keys(L).map(k=>{const n=k==="all"?P.length:P.filter(p=>p.s===k).length;return `<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===cur}">${L[k]} (${n})</button>`}).join("");
+ pl.innerHTML=P.filter(p=>cur==="all"||p.s===cur).map(p=>`<li class="pub"><div class="yr">${esc(p.y)}</div><div><h3>${esc(p.t)}</h3><span class="st ${p.s}">${L[p.s]}</span><p class="ven">${esc(p.v)}</p><p class="sum">${esc(p.sum)}</p><details><summary>${p.h||"Abstract"}</summary><p>${esc(p.a)}</p><p class="kw">Keywords: ${esc(p.k)}</p></details></div></li>`).join("");
+};
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;draw();document.getElementById("f-"+cur)?.focus()});
+draw();
+}
+</script>
+</body>
+</html>
